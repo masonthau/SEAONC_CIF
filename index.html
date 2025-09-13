@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SEAONC Committee Involvement Night</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== THEME ========== */
+:root{
+  --bg:#0c1a14; --bg2:#0e231a;
+  --sand:#e0cfa4; --ink:#1c1206; --lightink:#f7f3ea; --muted:#cbbd97;
+  --accent:#3ac47d; --accent2:#1ba6e0; --fire:#ff8a00; --bad:#ff6b6b;
+  --grid:#2d4a3d; --rope:#c9a86a; --wood1:#6b3e1e; --wood2:#90562a;
+  --ln-blue:#0a66c2; --ln-ink:#1f2328; --ln-muted:#666d76; --ln-bg:#f3f2ef; --ln-card:#fff; --ln-border:#e0e3e7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--lightink);
+  font:16px/1.6 Montserrat, system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 700px at 80% -100px, rgba(27,166,224,.18), transparent 60%),
+    radial-gradient(1000px 600px at -10% 120%, rgba(58,196,125,.15), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+.wrap{max-width:720px;margin:0 auto;padding:1.25rem 1rem 5.5rem}
+
+header{text-align:center;margin:0 0 .5rem}
+header h1{
+  margin:.25rem 0 .3rem; font-family:"Cinzel Decorative", Georgia, serif;
+  letter-spacing:.03em; font-size:clamp(1.6rem,5.6vw,2.2rem);
+  text-shadow:0 2px 0 rgba(0,0,0,.25), 0 6px 22px rgba(0,0,0,.35);
+}
+header .sub{color:var(--muted); margin:.25rem auto .35rem}
+header::before{
+  content:"SEAONC PRESENTS:";
+  display:inline-block; margin:.25rem auto .35rem; padding:.35rem .9rem;
+  font-weight:700; font-size:.78rem; letter-spacing:.18em;
+  color:#082314; background:linear-gradient(180deg,#f5e5be,#d9c28f);
+  border-radius:999px; border:2px solid rgba(0,0,0,.25);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.35);
+}
+
+.card{
+  position:relative; background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+    radial-gradient(600px 220px at 50% -10%, rgba(255,255,255,.08), transparent 60%);
+  border-radius:18px; padding:1rem 1rem; margin:.9rem 0;
+  box-shadow:0 16px 35px rgba(0,0,0,.35);
+  border:10px solid transparent;
+  border-image:repeating-linear-gradient(45deg, var(--rope) 0 8px, #b38e54 8px 16px) 10;
+}
+.stage{display:none}
+.stage.active{display:block}
+
+.small{color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.8rem}
+
+input[type=text], input[type=number]{
+  width:100%; min-height:48px; padding:.9rem .95rem; font-size:1rem; outline:none; color:#f4f0e4;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.28)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 10px, rgba(0,0,0,.06) 10px 20px);
+  border:1px solid rgba(255,255,255,.18); border-radius:12px; box-shadow:inset 0 1px 2px rgba(0,0,0,.35);
+}
+input::placeholder{color:rgba(250,245,235,.6)}
+
+button{
+  border:0; min-height:48px; padding:1rem 1.1rem; font-weight:800; font-size:1rem; cursor:pointer;
+  color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.35);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.12)),
+    linear-gradient(180deg, var(--wood2), var(--wood1));
+  border-radius:12px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15), 0 8px 18px rgba(0,0,0,.35), 0 0 0 3px rgba(27,166,224,.18);
+  transition:transform .04s ease, box-shadow .2s ease;
+}
+button:active{transform:translateY(1px)}
+.ln-open-btn{background:#0a66c2; color:#fff; border:0; border-radius:999px; font-weight:800; min-height:48px; padding:.9rem 1.2rem; box-shadow:none}
+
+/* Greenscreen winner */
+.greenscreen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg, #25e07f 0%, #16a34a 60%, #11823b 100%); color:#052e12; box-shadow:inset 0 0 120px rgba(0,0,0,.25)}
+.greenscreen.active{display:flex}
+.greenscreen h2{font-family:"Cinzel Decorative", Georgia, serif; font-size:clamp(1.9rem,7vw,3.2rem); margin:.5rem 0 0;
+  text-shadow:0 2px 0 rgba(255,255,255,.25), 0 8px 22px rgba(0,0,0,.45)}
+.greenscreen .sub{color:#0b3d22}
+
+/* ========== LINKEDIN OVERLAY ========== */
+.linkedin-app{
+  position:fixed; inset:0; background:var(--ln-bg); color:var(--ln-ink);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  display:none; flex-direction:column;
+  z-index:10000;
+}
+.linkedin-app.active{display:flex}
+.linkedin-app button{color:var(--ln-ink); text-shadow:none; background:#fff}
+.linkedin-app .ln-btn.primary{color:#fff; background:var(--ln-blue); border-color:transparent}
+
+.ln-topbar{ position:sticky; top:0; z-index:7; height:56px; background:var(--ln-blue); color:#fff; display:flex; align-items:center; gap:10px; padding:0 12px; }
+#lnBack{display:none; border:0}
+.ln-backbig{ display:flex; align-items:center; gap:8px; background:#fff; color:#0a66c2; border:1px solid #d3e3ff; padding:6px 12px; border-radius:999px; font-weight:800; }
+.ln-badge{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:4px;background:#fff;color:var(--ln-blue);font-weight:800}
+.ln-search{flex:1;display:flex;align-items:center;gap:8px;background:#eaf3fe;border-radius:6px;padding:6px 10px}
+.ln-search input{flex:1;border:0;outline:none;background:transparent;font:inherit; color:#111}
+
+.ln-toast{ position:fixed; left:12px; right:12px; top:64px; z-index:8; background:#fff; border:1px solid #ffd6d6; color:#7a2121; box-shadow:0 6px 18px rgba(0,0,0,.08); border-radius:10px; padding:10px 12px; display:none; font-weight:700; }
+.ln-toast.show{display:block; animation:toastfade .25s ease}
+@keyframes toastfade{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+
+.ln-taskbar{ position:sticky; top:56px; z-index:6; background:#fff; border-bottom:1px solid var(--ln-border); padding:10px 12px; display:flex; align-items:center; gap:10px; }
+.ln-taskbar .tag{ background:#eaf3fe; color:#1f2328; border:1px solid #d3e3ff; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; flex:0 0 auto; }
+.mission-text{ flex:1 1 auto; font-weight:800; font-size:14px; line-height:1.25; text-align:left; white-space:normal; letter-spacing:0; word-spacing:0; }
+
+.ln-screen{flex:1; overflow:auto; -webkit-overflow-scrolling:touch}
+.ln-card{background:#fff;border:1px solid var(--ln-border);border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.05); overflow:hidden; margin:12px}
+.ln-pad{padding:12px}
+.ln-meta{color:var(--ln-muted); font-size:12px}
+
+.ln-cover{height:96px;background:linear-gradient(135deg,#dfeafb,#d5f2ea)}
+.ln-head{display:flex; flex-direction:column; align-items:flex-start; gap:8px}
+.ln-ava{ width:74px;height:74px;border-radius:50%; background:#fff; display:grid; place-items:center; margin-top:-36px; margin-left:12px; box-shadow:0 1px 0 rgba(0,0,0,.06), 0 0 0 3px #fff, 0 0 0 5px #dfe9f7; flex:0 0 74px; }
+.ln-ava .emo{font-size:32px; line-height:1}
+.ln-head-main{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:100%; min-width:0; padding-left:12px; }
+.ln-name{font-weight:800; font-size:18px}
+.ln-headline{color:#6b7480; font-size:13px}
+
+.ln-submeta{ color:#6b7480; font-size:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.ln-submeta span::after{ content:"•"; margin:0 6px; color:#c3c7ce; }
+.ln-submeta span:last-child::after{content:""}
+
+.ln-connections-line{ font-weight:800; font-size:12px; color:#0a2540; }
+
+.ln-buttonbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+.ln-btn{ border:1px solid var(--ln-border); padding:8px 12px; border-radius:999px; font-weight:700; font-size:13px; background:#fff; cursor:pointer; }
+.ln-btn.blue{ background:#0a66c2; color:#fff; border-color:#0a66c2; box-shadow:0 1px 0 rgba(0,0,0,.06); }
+.ln-btn.ghost{ background:#fff; color:#0a66c2; border-color:#b7d1f6; }
+.ln-more{border-radius:999px}
+
+.ln-section-title{font-weight:800; margin:10px 12px 0 12px}
+.ln-section{background:#fff; border-top:1px solid var(--ln-border); padding:10px 12px}
+
+.ln-result{display:flex; gap:12px; text-align:left; background:#fff}
+.ln-miniava{ width:48px;height:48px;border-radius:50%; background:#fff; display:grid; place-items:center; flex:0 0 48px; box-shadow:0 1px 0 rgba(0,0,0,.06), 0 0 0 2px #fff, 0 0 0 3px #e9eef7; }
+.ln-miniava .emo{font-size:24px; line-height:1}
+.ln-result .label{min-width:0}
+.ln-result .name{font-weight:700; font-size:15px; color:#0a2540}
+.ln-result .headline{font-size:13px;color:#434a54}
+.ln-result .loc{font-size:12px;color:#6b7480; margin-top:2px}
+.ln-result .smallrow{display:flex; gap:8px; align-items:center; color:#6b7480; font-size:12px; margin-top:4px}
+.ln-result svg{vertical-align:-2px}
+
+.ln-explist .ln-exprow{padding:14px 0; border-top:1px solid var(--ln-border)}
+.ln-explist .ln-exprow:first-child{border-top:0}
+
+.ln-connlist{padding-top:8px}
+.ln-connlist .ln-connrow{ padding:12px; border:1px solid var(--ln-border); border-radius:12px; margin:10px 0; box-shadow:0 2px 8px rgba(10,102,194,.06); display:flex; gap:12px; align-items:center; user-select:none; }
+.ln-connrow[role="button"]{cursor:pointer}
+
+.ln-pills{display:flex; flex-wrap:wrap; gap:8px}
+.ln-pill{padding:6px 10px; font-size:12px; border-radius:16px; border:1px solid #e6ebf2; background:#f7f9fc}
+.ln-highlight{display:flex; align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--ln-border)}
+.ln-activity{padding:10px 0; border-top:1px solid var(--ln-border)}
+.ln-activity .title{font-weight:700}
+.ln-activity .meta{font-size:12px; color:#6b7480}
+.ln-edurow{padding:10px 0; border-top:1px solid var(--ln-border)}
+.ln-edurow:first-child{border-top:0}
+
+.ln-bottom{ height:54px; background:#fff; border-top:1px solid var(--ln-border); display:flex; align-items:center; justify-content:space-around; }
+.ln-tab{font-size:12px; color:#5a646e; padding:6px 10px; border-radius:8px}
+.ln-tab:hover{background:#f6f8fb}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>The Committee Involvement Night LinkedIn Challenge</h1>
+  </header>
+
+  <!-- STAGE 1 — LinkedIn intro (only stage) -->
+  <section id="stage1" class="card stage active">
+    <h2>Find the Consultant</h2>
+    <p class="small">
+      You’ve just taken on a major role in your company’s new sustainability committee and need an LCA consultant to advise you. Skip the cold calls—leverage your mutual connections on LinkedIn to find and connect with them!
+    </p>
+    <div class="row">
+      <button id="openLinkedInBtn" class="ln-open-btn" type="button">Open LinkedIn</button>
+    </div>
+  </section>
+
+  <!-- Green success screen -->
+  <div id="green" class="greenscreen" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div>
+      <h2 id="winTitle">Congratulations — Challenge Completed!</h2>
+      <p class="sub">You found and connected with the LCA consultant!</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- LINKEDIN MOBILE OVERLAY -->
+<div id="linkedinApp" class="linkedin-app" aria-hidden="true">
+  <div class="ln-topbar">
+    <button id="lnBack" class="ln-backbig" aria-label="Back">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      <span>Back</span>
+    </button>
+    <span class="ln-badge" aria-hidden="true">in</span>
+    <div class="ln-search" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#426aa8" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5L20.5 19l-5-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="lnSearch" type="text" placeholder="Search" autocomplete="off" />
+    </div>
+  </div>
+
+  <div id="lnToast" class="ln-toast" role="status" aria-live="polite">This isn’t a sustainability consultant — try one of their connections.</div>
+
+  <div class="ln-taskbar">
+    <span class="tag">Mission</span>
+    <div class="mission-text">Use your mutual connections to find a sustainability consultant and connect with them!</div>
+  </div>
+
+  <div id="lnScreens" class="ln-screen" tabindex="0" aria-live="polite"></div>
+
+  <div class="ln-bottom" aria-hidden="true">
+    <div class="ln-tab">Home</div><div class="ln-tab">My Network</div><div class="ln-tab">Post</div><div class="ln-tab">Notifications</div><div class="ln-tab">Jobs</div>
+  </div>
+</div>
+
+<script>
+/* ===============================
+   HELPERS
+   =============================== */
+const $ = s => document.querySelector(s);
+
+function showGreen(){
+  document.querySelectorAll('.stage').forEach(el=>el.classList.remove('active'));
+  document.getElementById('green').classList.add('active');
+}
+
+/* ===============================
+   LINKEDIN MOBILE WORKFLOW
+   =============================== */
+const lnApp      = document.getElementById('linkedinApp');
+const lnScreens  = document.getElementById('lnScreens');
+const lnBackBtn  = document.getElementById('lnBack');
+const lnToast    = document.getElementById('lnToast');
+let lnStack = [];
+
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* Profiles */
+const PROFILES = {
+  you: { id:"you", name:"You", emoji:"🦉", headline:"Structural Engineer — 3 yrs", about:"Practicing structural engineer with 3 years of work experience. I've recently stepped into a major role on my company’s sustainability committee and need an environmental (LCA) consultant for a new case study.", experience:["Structural Engineer — Quality Engineers (3 yrs)"], skills:["Embodied Carbon","LEED","Coordination"], loc:"San Francisco Bay Area", company:"Quality Engineers", school:"UC Berkeley", connections:["A","B","G"], connectionsCount: 800 },
+
+  A: { id:"A", name:"Maya Chen", emoji:"🦊", headline:"Structural Engineer — GreenBuild Inc.", about:"Low-carbon structure, mix optimization, EPD review.", experience:["Structural Engineer — GreenBuild (5 yrs)"], skills:["Concrete Design","EPD Review","LEED"], loc:"San Jose, CA", company:"GreenBuild Inc.", school:"UC Berkeley", connections:["H","F","C"], connectionsCount: 420 },
+
+  /* Sustainability consultant #1 (allowed keyword) */
+  H: { id:"H", name:"Lina Petrova", emoji:"🐨", headline:"Sustainability Engineer — Consultant", about:"Independent consultant coordinating certifications and embodied-carbon targets across projects.", experience:["Sustainability Consultant — EcoDesign (6 yrs)"], skills:["LEED AP BD+C","Whole-Building LCA","EPDs"], loc:"Palo Alto, CA", company:"EcoDesign", school:"Stanford", connections:["E","A","J"], connectionsCount: 600 },
+
+  /* Sustainability consultant #2 (target) */
+  E: { id:"E", name:"Priya Natarajan", emoji:"🕊️", headline:"Environmental Engineer — LCA Consultant", about:"Independent consultant focusing on whole-building LCAs and EPD reviews.", experience:["Principal — LCA Studio (7 yrs)"], skills:["LCA","EPDs","Carbon Accounting"], loc:"San Jose, CA", company:"LCA Studio", school:"UC Davis", connections:["H","C","M"], target:true, connectionsCount: 510 },
+
+  B: { id:"B", name:"Noah Kim", emoji:"🐼", headline:"Structural Engineer — FlowWorks", about:"Watershed-adjacent projects led me to seismic + structural retrofits; now full-time structural.", experience:["Structural Engineer — FlowWorks (4 yrs)"], skills:["Embodied Carbon","Retrofit","H&H"], loc:"Oakland, CA", company:"FlowWorks", school:"UCLA", connections:["K","C","L"], connectionsCount: 300 },
+  G: { id:"G", name:"Ravi Singh", emoji:"🐢", headline:"Structural Engineer — CityWorks", about:"From site/utility coordination into building structure—focusing on seismic detailing.", experience:["Structural Engineer — CityWorks (6 yrs)"], skills:["Seismic Detailing","Coordination","Permits"], loc:"San Mateo, CA", company:"CityWorks", school:"San Jose State", connections:["L","K","F"], connectionsCount: 250 },
+  F: { id:"F", name:"Alex Rossi", emoji:"🦌", headline:"Structural Engineer — Bridges", about:"Long-span steel bridges and fatigue.", experience:["Bridge Engineer — SpanWorks (8 yrs)"], skills:["Steel","Fatigue","Inspection"], loc:"Sacramento, CA", company:"SpanWorks", school:"Cal Poly", connections:["A","L","K"], connectionsCount: 380 },
+  C: { id:"C", name:"Sara Ortiz", emoji:"🦦", headline:"Structural Engineer — ClearSky", about:"Transitioned from compliance to structural delivery with a focus on low-carbon specs.", experience:["Structural Engineer — ClearSky (6 yrs)"], skills:["Specs","EPDs","Coordination"], loc:"San Francisco, CA", company:"ClearSky", school:"UC Santa Cruz", connections:["A","B","M"], connectionsCount: 420 },
+  K: { id:"K", name:"Ben Zhao", emoji:"🦉", headline:"Structural Engineer — MetroWorks", about:"Moved from complete-streets design into structural, focusing on stations and platforms.", experience:["Structural — MetroWorks (5 yrs)"], skills:["Concrete","Transit Structures","Coordination"], loc:"Fremont, CA", company:"MetroWorks", school:"UC Irvine", connections:["B","G","F"], connectionsCount: 190 },
+  L: { id:"L", name:"Nina Alvarez", emoji:"🦊", headline:"Geotechnical Engineer — TerraLab", about:"Ground improvement & foundations.", experience:["Geotech — TerraLab (7 yrs)"], skills:["Soils","Deep Foundations","Seismic"], loc:"San Leandro, CA", company:"TerraLab", school:"UC Davis", connections:["G","F","C"], connectionsCount: 260 },
+  J: { id:"J", name:"Marco De Santis", emoji:"🐰", headline:"Structural Engineer — ClearWater", about:"Process modeling background, now applying that rigor to structural analysis and delivery.", experience:["Structural Engineer — ClearWater (9 yrs)"], skills:["Analysis","Modeling","Permitting"], loc:"San Francisco, CA", company:"ClearWater", school:"USF", connections:["H","N","C"], connectionsCount: 340 },
+  M: { id:"M", name:"Amira Hassan", emoji:"🕊️", headline:"Structural Engineer — Freelance", about:"Bringing embodied & operational carbon literacy into structural design packages.", experience:["Structural — Freelance (4 yrs)"], skills:["WBLCA","Structural Design","Carbon"], loc:"Sunnyvale, CA", company:"Freelance", school:"SJSU", connections:["C","E","K"], connectionsCount: 280 },
+  N: { id:"N", name:"Ethan Morales", emoji:"🐼", headline:"Geotechnical Engineer — GreenPath", about:"From planning to subsurface: foundations, site investigations, and seismic hazards.", experience:["Geotechnical Engineer — GreenPath (6 yrs)"], skills:["Soils","Site Investigations","Seismic Hazards"], loc:"Berkeley, CA", company:"GreenPath", school:"UC Berkeley", connections:["J","L","K"], connectionsCount: 310 }
+};
+
+function mutualCount(person){ const youConns = new Set(PROFILES.you.connections); const theirs = new Set(person.connections||[]); let n=0; theirs.forEach(id=>{ if(youConns.has(id)) n++; }); return n; }
+function degreeFromYou(personId){ if(personId==='you') return 0; const youSet=new Set(PROFILES.you.connections); if(youSet.has(personId)) return 1; for(const id of PROFILES.you.connections){ const p=PROFILES[id]; if(p && (p.connections||[]).includes(personId)) return 2; } return 3; }
+function mutualCountDisplay(p){ if(p.id==='you') return `<div class="ln-connections-line">${p.connectionsCount >= 500 ? '542 connections' : (p.connectionsCount + ' connections')}</div>`; const deg=degreeFromYou(p.id); let base=mutualCount(p); if(deg===1) base=Math.max(base,8); else if(deg===2) base=Math.max(base,3); else base=Math.max(base,1); return `<div class="ln-connections-line">${base} mutual connections</div>`; }
+
+function showToast(msg, ms=2000){ lnToast.textContent = msg; lnToast.classList.add('show'); setTimeout(()=> lnToast.classList.remove('show'), ms); }
+
+function buildAllProfiles(){
+  lnScreens.innerHTML='';
+  Object.values(PROFILES).forEach(p=>{ const section=buildProfileSection(p); section.style.display='none'; lnScreens.appendChild(section); });
+  lnBackBtn.addEventListener('click', ()=> { if(lnStack.length>1){ lnStack.pop(); showProfile(lnStack[lnStack.length-1], {push:false}); } else { closeLinkedIn(); } });
+  document.getElementById('lnSearch').addEventListener('focus', (e)=> e.target.placeholder = "Search people, jobs, posts");
+}
+
+function buildProfileSection(p){
+  const sec=document.createElement('section'); sec.id=`prof-${p.id}`; sec.className='ln-card'; sec.setAttribute('role','region'); sec.setAttribute('aria-label', `${p.name} profile`);
+  const isYou = p.id==='you';
+  const top=document.createElement('div');
+  top.innerHTML=`
+    <div class="ln-cover"></div>
+    <div class="ln-pad ln-head">
+      <div class="ln-ava" aria-hidden="true"><span class="emo">${p.emoji||"🦉"}</span></div>
+      <div class="ln-head-main">
+        <div class="ln-name">${p.name} ${p.target ? '✅' : ''}</div>
+        <div class="ln-headline">${p.headline}</div>
+        <div class="ln-submeta">
+          <span>${p.company||'—'}</span>
+          <span>${p.school||'—'}</span>
+          <span>${p.loc||''}</span>
+        </div>
+        ${mutualCountDisplay(p)}
+        <div class="ln-buttonbar">
+          ${isYou ? '' : '<button class="ln-btn blue" data-action="connect" aria-label="Connect with ' + p.name + '">Connect</button>'}
+          ${isYou ? '' : '<button class="ln-btn ghost" data-action="message" aria-label="Message ' + p.name + '">Message</button>'}
+          ${isYou ? '' : '<button class="ln-btn ln-more" data-action="more" aria-label="More actions">···</button>'}
+        </div>
+      </div>
+    </div>`;
+  sec.appendChild(top);
+
+  const about=document.createElement('div');
+  about.innerHTML=`<div class="ln-section-title">About</div><div class="ln-section">${p.about}</div>`;
+  sec.appendChild(about);
+
+  const hi=document.createElement('div');
+  hi.innerHTML=`<div class="ln-section-title">Highlights</div><div class="ln-section"><div class="ln-highlight">${iconSpark()} <div>Open to collaborating on low-carbon projects</div></div></div>`;
+  sec.appendChild(hi);
+
+  const exp=document.createElement('div');
+  exp.className='ln-explist';
+  exp.innerHTML=`
+    <div class="ln-section-title">Experience</div>
+    <div class="ln-section">
+      ${(p.experience||[]).map(e=>`
+        <div class="ln-result ln-exprow">
+          <div class="ln-miniava"><span class="emo">🧰</span></div>
+          <div class="label">
+            <div class="name">${e}</div>
+            <div class="headline">${p.company||''}</div>
+            <div class="loc">${p.loc||''}</div>
+            <div class="smallrow">${iconBriefcase()} <span>${p.company||'—'}</span> &nbsp;&nbsp; ${iconSchool()} <span>${p.school||'—'}</span></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  sec.appendChild(exp);
+
+  const skills=document.createElement('div');
+  skills.innerHTML=`<div class="ln-section-title">Skills</div><div class="ln-section"><div class="ln-pills">${(p.skills||['Teamwork','Communication']).map(s=>`<span class="ln-pill">${s}</span>`).join('')}</div></div>`;
+  sec.appendChild(skills);
+
+  const edu=document.createElement('div');
+  edu.innerHTML=`<div class="ln-section-title">Education</div><div class="ln-section"><div class="ln-edurow"><div class="title"><strong>${p.school||'State University'}</strong></div><div class="ln-meta">B.S. Engineering • 4 years</div></div></div>`;
+  sec.appendChild(edu);
+
+  const conWrap=document.createElement('div');
+  conWrap.innerHTML=`<div class="ln-section-title">Connections</div>`;
+  const conList=document.createElement('div');
+  conList.className='ln-section ln-connlist';
+  const ids=shuffle(p.connections||[]);
+  if(ids.length===0){ conList.innerHTML = `<div class="ln-meta">No visible connections for this profile.</div>`; }
+  else{
+    ids.forEach(cid=>{
+      const c=PROFILES[cid]; if(!c || c.id==='you') return;
+      const row=document.createElement('div');
+      row.className='ln-result ln-connrow'; row.setAttribute('role','button'); row.setAttribute('tabindex','0'); row.dataset.open=c.id;
+      row.innerHTML=`
+        <div class="ln-miniava"><span class="emo">${c.emoji||"🦉"}</span></div>
+        <div class="label">
+          <div class="name">${c.name} ${c.target ? '✅' : ''}</div>
+          <div class="headline">${c.headline}</div>
+          <div class="loc">${c.loc||''}</div>
+          <div class="smallrow">${iconBriefcase()} <span>${c.company||'—'}</span> &nbsp;&nbsp; ${iconSchool()} <span>${c.school||'—'}</span></div>
+        </div>`;
+      conList.appendChild(row);
+    });
+  }
+  conWrap.appendChild(conList); sec.appendChild(conWrap);
+
+  return sec;
+}
+
+function iconBriefcase(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="#6b7480" aria-hidden="true"><path d="M10 4h4a2 2 0 0 1 2 2v2h4a1 1 0 0 1 1 1v3H3V9a1 1 0 0 1 1-1h4V6a2 2 0 0 1 2-2Zm4 4V6h-4v2h4Zm7 6v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5h18Z"/></svg>`;}
+function iconSchool(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="#6b7480" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 13L5 12.2V16l7 4 7-4v-3.8L12 16Z"/></svg>`;}
+function iconSpark(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="#0a66c2"><path d="M11 2l1.5 5H18l-4 3 1.5 5L11 12l-4.5 3L8 10 4 7h5.5L11 2z"/></svg>`;}
+
+/* Drag guard for reliable mobile taps */
+const dragState={down:false,startX:0,startY:0,drag:false}; const DRAG_THRESH=8;
+lnScreens.addEventListener('pointerdown',(e)=>{ dragState.down=true; dragState.drag=false; dragState.startX=e.clientX; dragState.startY=e.clientY; },{passive:true});
+lnScreens.addEventListener('pointermove',(e)=>{ if(!dragState.down) return; const dx=Math.abs(e.clientX-dragState.startX); const dy=Math.abs(e.clientY-dragState.startY); if(dx>DRAG_THRESH||dy>DRAG_THRESH) dragState.drag=true; },{passive:true});
+lnScreens.addEventListener('pointerup',()=>{ dragState.down=false; },{passive:true});
+
+lnScreens.addEventListener('click',(e)=>{
+  if(dragState.drag) return;
+  const btn=e.target.closest('[data-action]');
+  if(btn){ const sec=e.target.closest('.ln-card'); const id=sec?sec.id.replace('prof-',''):null; if(!id) return; handleProfileAction(id, btn.dataset.action); return; }
+  const openRow=e.target.closest('[data-open]'); if(openRow){ showProfile(openRow.dataset.open); }
+});
+
+function handleProfileAction(personId, action){
+  const p = PROFILES[personId]; if(!p) return;
+  if(action==='connect'){
+    const headline=(p.headline||'').toLowerCase();
+    const allowed = p.target || headline.includes('sustainability engineer') || headline.includes('environmental engineer');
+    if(allowed){
+      // Success: close LinkedIn and finish the challenge
+      closeLinkedIn();
+      showGreen();
+    } else {
+      showToast("This isn’t a sustainability consultant — try one of their connections!");
+    }
+  }
+}
+
+function showProfile(id, opts={}){
+  if(opts.reset){ lnStack=[]; }
+  if(opts.push!==false){ lnStack.push(id); }
+  lnBackBtn.style.display = lnStack.length>1 ? 'inline-flex' : 'none';
+  Array.from(lnScreens.children).forEach(ch=>ch.style.display='none');
+  const target=document.getElementById(`prof-${id}`);
+  if(target){ target.style.display='block'; } else { const root=document.getElementById('prof-you'); if(root) root.style.display='block'; lnStack=['you']; lnBackBtn.style.display='none'; }
+  lnScreens.scrollTo({top:0, behavior:'auto'});
+}
+
+function openLinkedIn(){
+  lnApp.classList.add('active');
+  lnApp.setAttribute('aria-hidden','false');
+  if(!lnScreens.dataset.init){ buildAllProfiles(); lnScreens.dataset.init='1'; }
+  showProfile('you', {reset:true});
+  lnScreens.focus();
+}
+function closeLinkedIn(){
+  lnApp.classList.remove('active');
+  lnApp.setAttribute('aria-hidden','true');
+  lnStack=[]; lnBackBtn.style.display='none';
+}
+
+// Bind Open LinkedIn button once DOM is ready
+addEventListener('DOMContentLoaded',()=>{
+  const btn=document.getElementById('openLinkedInBtn');
+  if(btn) btn.addEventListener('click', openLinkedIn);
+});
+</script>
+</body>
+</html>
